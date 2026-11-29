@@ -1,7 +1,7 @@
 import cv2
 
 # --- Leer un video ------------------------------------------------
-cap = cv2.VideoCapture('tirada_1.mp4')
+cap = cv2.VideoCapture('./videos/ruta_1.mp4')
 width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))  
 height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 fps = int(cap.get(cv2.CAP_PROP_FPS))
