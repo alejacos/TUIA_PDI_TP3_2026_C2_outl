@@ -1,6 +1,9 @@
 import cv2
 import numpy as np
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+VIDEOS_DIR = BASE_DIR / "videos"
 
 def region_de_interes(imagen):
     """
@@ -99,7 +102,7 @@ def dibujar_lineas(imagen, lineas):
     """
     capa_lineas = np.zeros_like(imagen)
     for x1, y1, x2, y2 in lineas:
-        cv2.line(capa_lineas, (x1, y1), (x2, y2), (0, 0, 255), 5)
+        cv2.line(capa_lineas, (x1, y1), (x2, y2), (0, 0, 255), 6)
     return capa_lineas
 
 
@@ -128,12 +131,12 @@ def procesar_frame(frame):
     lineas_carril = promediar_lineas(frame.shape[0], segmentos)
     capa_carriles = dibujar_lineas(frame, lineas_carril)
 
-    return cv2.addWeighted(frame, 0.8, capa_carriles, 1.0, 1)
+    return cv2.addWeighted(frame, 0.8, capa_carriles, 1.0, 0)
 
 
 def main():
     # Si cambiamos "./videos/ruta_1.mp4" por "0" podemos ver la cámara web en vivo
-    captura = cv2.VideoCapture("./videos/ruta_1.mp4")
+    captura = cv2.VideoCapture(str(VIDEOS_DIR / "ruta_1.mp4"))
 
     if not captura.isOpened():
         print("Error: No se pudo abrir el video o la cámara.")
