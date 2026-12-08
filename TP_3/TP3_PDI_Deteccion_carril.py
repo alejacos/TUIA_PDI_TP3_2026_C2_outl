@@ -137,11 +137,15 @@ def procesar_frame(frame):
 def main():
     # Si cambiamos "./videos/ruta_1.mp4" por "0" podemos ver la cámara web en vivo
     captura = cv2.VideoCapture(str(VIDEOS_DIR / "ruta_1.mp4"))
+    width = int(captura.get(cv2.CAP_PROP_FRAME_WIDTH))  
+    height = int(captura.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    fps = int(captura.get(cv2.CAP_PROP_FPS))
+
 
     if not captura.isOpened():
         print("Error: No se pudo abrir el video o la cámara.")
         return
-
+    out = cv2.VideoWriter(str(VIDEOS_DIR / "Video-carriles.mp4"), cv2.VideoWriter_fourcc(*'mp4v'), fps, (width,height))
     while captura.isOpened():
         ret, frame = captura.read()
         if not ret:
@@ -149,11 +153,13 @@ def main():
 
         resultado = procesar_frame(frame)
         cv2.imshow("Deteccion de Carriles con OpenCV", resultado)
+        out.write(resultado)  # grabo frame --> IMPORTANTE: frame debe tener el mismo tamaño que se definio al crear out.
 
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
 
     captura.release()
+    out.release()
     cv2.destroyAllWindows()
 
 
