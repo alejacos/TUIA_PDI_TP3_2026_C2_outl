@@ -1,6 +1,8 @@
 import cv2
 import numpy as np
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
 
 def region_de_interes(imagen):
     """
@@ -133,7 +135,7 @@ def procesar_frame(frame):
 
 def main():
     # Si cambiamos "./videos/ruta_1.mp4" por "0" podemos ver la cámara web en vivo
-    captura = cv2.VideoCapture("./videos/ruta_1.mp4")
+    captura = cv2.VideoCapture(str( BASE_DIR / "videos/ruta_1.mp4"))
 
     if not captura.isOpened():
         print("Error: No se pudo abrir el video o la cámara.")
