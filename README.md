@@ -8,7 +8,7 @@ Trabajo práctico de Procesamiento Digital de Imágenes (PDI). El script procesa
 
 ## Requisitos
 
-- Python 3
+- Python 3.11.18
 - Las dependencias declaradas en [`requirements.txt`](requirements.txt)
 
 El script utiliza principalmente:
